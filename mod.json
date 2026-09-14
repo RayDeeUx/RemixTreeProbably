@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.3",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.remixtreeprobably",
 	"name": "RemixTreeProbably",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "RayDeeUx",
 	"description": "Shows a list of levels that are clones/remixes of a level of your choice.",
-	"repository": "https://github.com/RayDeeUx/RemixTreeProbably",
+	"repository": "https://codeberg.org/RayDeeUx/RemixTreeProbably",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

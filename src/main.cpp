@@ -58,6 +58,7 @@ class $modify(MyInfoLayer, InfoLayer) {
 	};
 	void onClose(CCObject* sender) {
 		if (CCScene::get() && CCScene::get()->getChildByIDRecursive("fake-loading-screen"_spr)) CCScene::get()->getChildByID("fake-loading-screen"_spr)->removeMeAndCleanup();
+		else if (this->getParent() && this->getParent()->getChildByIDRecursive("fake-loading-screen"_spr)) this->getParent()->getChildByIDRecursive("fake-loading-screen"_spr)->removeMeAndCleanup();
 		Manager::get()->levelID = 0;
 		Manager::get()->actualHits = 0;
 		InfoLayer::onClose(sender);
@@ -136,6 +137,7 @@ class $modify(MyInfoLayer, InfoLayer) {
 			req.get(fmt::format("https://history.geometrydash.eu/api/v1/search/level/advanced/?filter=cache_original%3D{}&limit=100", Manager::get()->levelID)),
 			[this](geode::utils::web::WebResponse response) {
 				if (CCScene::get() && CCScene::get()->getChildByIDRecursive("fake-loading-screen"_spr)) CCScene::get()->getChildByID("fake-loading-screen"_spr)->removeMeAndCleanup();
+				else if (this->getParent() && this->getParent()->getChildByIDRecursive("fake-loading-screen"_spr)) this->getParent()->getChildByIDRecursive("fake-loading-screen"_spr)->removeMeAndCleanup();
 				Manager::get()->actualHits = 0;
 
 				if (!response.ok() || response.code() != 200) {
