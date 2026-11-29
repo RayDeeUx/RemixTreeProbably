@@ -63,10 +63,10 @@ class $modify(MyInfoLayer, InfoLayer) {
 		Manager::get()->actualHits = 0;
 		InfoLayer::onClose(sender);
 	}
-	bool init(GJGameLevel* level, GJUserScore* score, GJLevelList* list) {
+	bool init(GJGameLevel* level, GJUserScore* score, GJLevelList* list, GJEditorSoundConfig* config) {
 		Manager::get()->levelID = 0;
-		if (!InfoLayer::init(level, score, list)) return false;
-		if (!level) return true;
+		if (!InfoLayer::init(level, score, list, config)) return false;
+		if (!level || score || list || config) return true;
 		if (level->m_levelType == GJLevelType::Editor || level->m_levelType == GJLevelType::Main) return true;
 		if (!this->m_mainLayer || !this->m_mainLayer->getChildByID("refresh-menu")) return true;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
